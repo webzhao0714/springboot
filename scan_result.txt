@@ -1,0 +1,46 @@
+================================================================================
+Oracle 代码扫描报告
+================================================================================
+扫描时间: 2026-06-13 15:55:31
+扫描文件: 6/6
+总行数: 119
+匹配次数: 9
+
+--------------------------------------------------------------------------------
+【汇总结果 - 按类型分组】
+--------------------------------------------------------------------------------
+
+PACKAGE (5):
+  - SpringApplication
+  - bean
+  - out
+  - run
+  - userService
+
+--------------------------------------------------------------------------------
+【详细结果】
+--------------------------------------------------------------------------------
+
+>>> /workspace/springboot-dubbo-client/src/main/java/org/springboot/dubbo/ClientApplication.java
+  [20] PACKAGE: SpringApplication
+      ConfigurableApplicationContext run = SpringApplication.run(ClientApplication.class, args);
+  [21] PACKAGE: run
+      UserController bean = run.getBean(UserController.class);
+  [22] PACKAGE: bean
+      List<User> allUsers = bean.getAllUsers();
+  [23] PACKAGE: out
+      System.out.println(allUsers);
+  [25] PACKAGE: bean
+      User user = bean.getUserByUserName("zhangsan");
+  [26] PACKAGE: out
+      System.out.println(user);
+
+>>> /workspace/springboot-dubbo-client/src/main/java/org/springboot/dubbo/client/App.java
+  [11] PACKAGE: out
+      System.out.println( "Hello World!" );
+
+>>> /workspace/springboot-dubbo-client/src/main/java/org/springboot/dubbo/controller/UserController.java
+  [17] PACKAGE: userService
+      return userService.getAllUsers();
+  [21] PACKAGE: userService
+      return userService.getUserByUserName(username);

@@ -1,0 +1,3 @@
+# Oracle 代码扫描器依赖
+# Python 3.8+
+# 无需额外依赖（使用Python内置tkinter）
